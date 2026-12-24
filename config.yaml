@@ -1,0 +1,36 @@
+# Nomi Voice Bridge Configuration
+# Copy this file and fill in your details
+
+nomi:
+  api_key: "YOUR_NOMI_API_KEY_HERE"          # Get it from Nomi.ai → Profile → Integrations
+  nomi_uuid: "YOUR_NOMI_UUID_HERE"          # From GET /v1/nomis or the app
+  base_url: "https://api.nomi.ai"
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_duration: 0.5                       # seconds
+  silence_threshold: 0.01                   # adjust for your mic
+  silence_duration: 1.2                     # seconds of silence to end utterance
+  max_record_seconds: 30
+
+stt:
+  model: "base"                             # tiny / base / small / medium / large-v3
+  language: "en"                            # or null for auto-detect
+  device: "cpu"                             # or "cuda" if you have GPU
+
+tts:
+  voice: "en-US-AriaNeural"                 # edge-tts voice (many available)
+  rate: "+0%"
+  volume: "+0%"
+
+server:
+  host: "0.0.0.0"
+  port: 8765
+  enable_cors: true
+
+bridge:
+  prepend_context: true                     # Add physical context if provided
+  default_context: ""                       # e.g. "I am speaking through a voice bridge."
+  log_conversations: true
+  conversation_log: "conversations.jsonl"
