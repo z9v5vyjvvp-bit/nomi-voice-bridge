@@ -7,6 +7,7 @@ numpy>=1.26.0
 openai-whisper>=20231117
 edge-tts>=6.1.9
 pydub>=0.25.1
+audioop-lts>=0.2.1
 python-multipart>=0.0.9
 aiofiles>=23.2.1
 rich>=13.7.0
